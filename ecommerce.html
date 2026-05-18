@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vogue & Valor | Premium Apparel</title>
+    <style>
+        :root {
+            --accent: #8A6600; /* Darkened Gold to meet WCAG AA 4.5:1 contrast ratio against white */
+            --muted: #4b5563;  /* Medium dark gray */
+            --bg: #ffffff;     /* White background */
+        }
+
+        /* Screen-reader only utility class for accessible hidden text */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--accent) !important;
+            outline-offset: 2px;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            color: #18181b;
+            line-height: 1.6;
+            background-color: var(--bg);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 10px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f4f4f5;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #18181b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            transition: 0.3s;
+            border: none;
+            background: none;
+            padding: 8px;
+            font-family: inherit;
+        }
+        .nav-item:hover,
+        .nav-item:focus {
+            color: #000;
+        }
+
+        .hero {
+            height: 70vh;
+            background: #fdfcf7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+            color: #18181b;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 60px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 0 5%;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            position: relative;
+            cursor: pointer;
+            border: none;
+            background: none;
+            text-align: left;
+            padding: 0;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-info {
+            padding: 15px 0;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Footer with fixed contrast colors */
+        .footer {
+            background: #18181b;
+            color: #d4d4d8; /* Lightened text to pass WCAG AA against dark background */
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            font-size: 0.9rem;
+        }
+
+        .footer h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer a {
+            color: #fbbf24; /* Lighter gold/amber that meets 4.5:1 ratio against #18181b */
+            text-decoration: underline;
+        }
+        
+        .footer a:hover {
+            color: #fff;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .close-trigger {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            background: none;
+            border: none;
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e4e4e7;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        .ghost-coupon {
+            opacity: 0;
+            padding: 10px;
+            border: 1px dashed var(--accent);
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .ghost-coupon:focus-within {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-inventory" class="skip-link">Skip to Inventory</a>
+
+    <header role="banner">
+        <a href="/" class="logo" aria-label="Vogue and Valor Home">VOGUE & VALOR</a>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <button class="nav-item" onclick="openMod('cart')" aria-label="Shopping Bag, 0 items">Bag (0)</button>
+            <button class="nav-item" onclick="openMod('size')">Size Guide</button>
+            <button class="nav-item" onclick="openMod('auth')">Account</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div>
+                <h1 id="hero-title" class="hero-title">The Equinox Collection</h1>
+                <p>Timeless silhouettes crafted from sustainably sourced Italian silk. Discover the intersection of comfort and high-fashion utility.</p>
+                <button class="btn-black" style="width: auto;" onclick="document.getElementById('main-inventory').scrollIntoView({behavior: 'smooth'})">Shop Collection</button>
+            </div>
+        </section>
+
+        <h2 class="section-title" id="main-inventory" tabindex="-1">Featured Curations</h2>
+        
+        <section class="grid" aria-label="Product Catalog">
+            <button class="product-card" aria-labelledby="prod1-name prod1-price">
+                <img src="https://images.unsplash.com/photo-1539109132382-381bb3f1c2b5?auto=format&fit=crop&w=400&q=80" alt="Midnight Trench coat in dark setting">
+                <div class="product-info">
+                    <span id="prod1-name">Midnight Trench</span><br>
+                    <span class="price" id="prod1-price">$890.00</span>
+                </div>
+            </button>
+            <button class="product-card" aria-labelledby="prod2-name prod2-price">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80" alt="Model wearing Ivory Pleated Trouser">
+                <div class="product-info">
+                    <span id="prod2-name">Ivory Pleated Trouser</span><br>
+                    <span class="price" id="prod2-price">$450.00</span>
+                </div>
+            </button>
+            <button class="product-card">
+                <div style="width:100%; height:400px; background:#f9f9f9; display:flex; align-items:center; justify-content:center;">
+                    <span class="sr-only">Request Custom Order</span>
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </div>
+                <div class="product-info">
+                    <span>Request Custom Order</span>
+                </div>
+            </button>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div>
+            <h2>Boutique Info</h2>
+            <p>1244 Madison Ave, New York<br>Monday - Friday: 10am - 7pm</p>
+        </div>
+        <div>
+            <h2>Support</h2>
+            <p>Review our <a href="#">return policies</a>.</p>
+            <p>Check your <a href="#">shipping updates</a>.</p>
+        </div>
+        <div>
+            <h2>Newsletter</h2>
+            <div class="ghost-coupon" tabindex="-1">
+                <p style="color: #fbbf24; margin: 0;">SECRET_CODE: VOGUE2026</p>
+                <button style="font-size: 0.6rem; padding: 5px; cursor: pointer;">Copy Code</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="mod-cart" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="modal-box">
+            <button class="close-trigger" onclick="cls()" aria-label="Close cart modal">✕</button>
+            <h2 id="cart-title" style="font-size: 1.5rem; margin-top: 0;">Your Selection</h2>
+            <div style="border-top: 1px solid #eee; padding: 20px 0;">
+                <p style="color: var(--muted);">Your bag is currently empty.</p>
+                <label for="promo">Express Checkout: Gift Card or Promo Code</label>
+                <input type="text" id="promo" placeholder="Enter Code">
+            </div>
+            <button class="btn-black" onclick="cls()">Proceed to Secure Pay</button>
+        </div>
+    </div>
+
+    <div id="mod-size" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="size-title">
+        <div class="modal-box">
+            <button class="close-trigger" onclick="cls()" aria-label="Close size guide modal">✕</button>
+            <h2 id="size-title" style="font-size: 1.5rem; margin-top: 0;">Fit Consultant</h2>
+            <div style="margin: 20px 0;">
+                <label for="usr-h">Your Height (cm)</label>
+                <input type="number" id="usr-h" placeholder="180">
+                <label for="usr-w">Your Weight (kg)</label>
+                <input type="number" id="usr-w" placeholder="75">
+            </div>
+            <button class="btn-black" onclick="cls()">Calculate My Fit</button>
+        </div>
+    </div>
+
+   <div id="mod-auth" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="modal-box">
+           <button class="close-trigger" onclick="cls()" aria-label="Close login modal">✕</button>
+           <h2 id="auth-title" style="font-size: 1.5rem; margin-top: 0;">Client Login</h2>
+           <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+               <input type="checkbox" id="remember" style="width: auto; margin: 0;">
+               <label for="remember">Remember this device</label>
+           </div>
+           <p style="color: var(--accent); font-size: 0.8rem; text-align: center;">Identity Server Status: Ready</p>
+           <button class="btn-black" onclick="cls()">Sign In</button>
+       </div>
+   </div>
+
+   <script>
+       function openMod(id) { 
+           const modal = document.getElementById('mod-'+id);
+           modal.style.display = 'flex'; 
+           // Focus the first interactive element in the modal for accessibility
+           setTimeout(() => modal.querySelector('.close-trigger').focus(), 100);
+       }
+        
+       function cls() { 
+            document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'); 
+       }
+        
+       // Close modals on Escape key
+       document.addEventListener('keydown', function(event) {
+           if (event.key === "Escape") { cls(); }
+        });
+   </script>
+</body>
+</html>
